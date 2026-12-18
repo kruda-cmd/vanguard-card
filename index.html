@@ -159,9 +159,10 @@
     .hero .plate{flex-direction:column;align-items:center;padding:0 18px} .goatBox{width:auto;height:230px;align-self:center;margin-top:12px;translate:0 0} .goat{width:auto} .ptext{padding-bottom:22px}
     .card{width:94vw;margin-top:60px;height:calc(100dvh - 100px)!important} .dancer{height:150px;bottom:auto;top:-62px} .dancer.left{left:2%} .dancer.right{right:2%}
     .card{width:94vw;aspect-ratio:auto;height:calc(100dvh - 40px);overflow:hidden;padding:64px 30px 40px}
-    .card h2{font-size:34px;margin-bottom:6px} .card .role{font-size:12px;margin-bottom:16px}
+    .card h2{font-size:34px;margin-bottom:6px} .card .role{display:inline-block;font-size:9.5px;letter-spacing:.04em;line-height:1.5;margin-bottom:16px;padding:3px 12px;border-radius:20px;background:rgba(255,246,230,.88)}
+    .card h2,.card p,.card .sign{text-shadow:0 0 6px #fff6e6,0 0 3px #fff6e6,0 0 1px #fff6e6}
     .card p{font-size:18px} .card .sign{font-size:15px;margin-top:16px} .card .btn{font-size:15px;padding:12px 22px;margin-top:16px}
-    main{padding:28px 18px 120px}
+    main{padding:28px 18px 120px;overflow-x:clip}
     body{background-attachment:scroll;background-size:auto 100vh;background-repeat:repeat-y}
     .row{grid-template-columns:1fr}
     .row.lead .env,.row.team .env:last-child:nth-child(3n+1){grid-column:auto}
@@ -197,7 +198,7 @@
   <div class="row team" id="team"></div>
 </main>
 
-<footer>З любов'ю, команда Online &amp; Offline Care team 💛</footer>
+<footer>З прийдешніми святами від команди Online &amp; Offline Care team 💛</footer>
 
 <div class="music pulse" id="musicBox">
   <button id="musicBtn">🎵 Увімкнути музику</button>
@@ -214,7 +215,7 @@
     <h2 id="cName"></h2>
     <div class="role" id="cRole"></div>
     <p id="cText"></p>
-    <div class="sign">З любов'ю, команда Online &amp; Offline Care team 💛</div>
+    <div class="sign">З прийдешніми святами від команди Online &amp; Offline Care team 💛</div>
     <button class="btn" id="closeBtn">Закрити конвертик</button>
   </div>
   </div>
@@ -257,7 +258,7 @@ document.querySelectorAll('.env').forEach(el=>{
     setTimeout(()=>{
       document.getElementById('cName').textContent = p.nick;
       document.getElementById('cRole').textContent = p.role || 'Marketplace Growth team';
-      document.getElementById('cText').textContent = p.text;
+      document.getElementById('cText').textContent = p.text.replace(/-(?=\S)/g,'-\u2060');
       const d=document.getElementById('dancer'); d.className='dancer '+(+el.dataset.i%2?'left':'right');
       modal.prepend(fx); modal.classList.add('show'); fitText();
       confetti();
